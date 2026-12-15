@@ -1,0 +1,540 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>평택 고덕 삼성 P5 현장 화재감시자 모집</title>
+  <style>
+    :root {
+      --bg: #f1f5f9;
+      --surface: #ffffff;
+      --text: #0f172a;
+      --muted: #475569;
+      --border: #e2e8f0;
+      --primary: #1d4ed8;
+      --primary-dark: #1e3a8a;
+      --radius: 16px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Pretendard", "Malgun Gothic", sans-serif;
+    }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      padding-bottom: 88px;
+    }
+
+    .container {
+      max-width: 680px;
+      margin: 0 auto;
+      padding: 16px;
+    }
+
+    /* 상단 배너 */
+    .top-banner {
+      background: linear-gradient(135deg, #1e3a8a, #1d4ed8);
+      color: #fff;
+      padding: 24px 20px;
+      border-radius: var(--radius);
+      margin-bottom: 14px;
+      box-shadow: 0 6px 18px rgba(30, 58, 138, 0.18);
+    }
+
+    .top-banner .badge {
+      display: inline-block;
+      background: rgba(255, 255, 255, 0.18);
+      color: #dbeafe;
+      font-size: 12.5px;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 999px;
+      margin-bottom: 8px;
+    }
+
+    .top-banner h1 {
+      font-size: 22px;
+      font-weight: 800;
+      line-height: 1.35;
+      margin-bottom: 6px;
+    }
+
+    .top-banner p {
+      font-size: 14px;
+      color: #e0e7ff;
+    }
+
+    /* 포스터 이미지 */
+    .poster-wrap {
+      overflow: hidden;
+      border-radius: var(--radius);
+      margin-bottom: 14px;
+      border: 1px solid var(--border);
+      background: #fff;
+      box-shadow: 0 2px 8px rgba(15, 23, 42, 0.04);
+    }
+
+    .poster-wrap img {
+      width: 100%;
+      display: block;
+    }
+
+    /* 카드 공통 */
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 18px;
+      margin-bottom: 14px;
+      box-shadow: 0 2px 8px rgba(15, 23, 42, 0.03);
+    }
+
+    .card-title {
+      font-size: 17px;
+      font-weight: 800;
+      color: var(--primary-dark);
+      margin-bottom: 12px;
+    }
+
+    /* 모집 분야 리스트 */
+    .check-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .check-list li {
+      font-size: 14.5px;
+      padding-left: 22px;
+      position: relative;
+    }
+
+    .check-list li::before {
+      content: "✔";
+      position: absolute;
+      left: 0;
+      color: var(--primary);
+      font-weight: 700;
+    }
+
+    .highlight {
+      color: #dc2626;
+      font-weight: 700;
+    }
+
+    /* 구체적 업무 내용 */
+    .duty-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      margin-top: 6px;
+    }
+
+    .duty-list li {
+      font-size: 14px;
+      color: #1e293b;
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+      border-radius: 10px;
+      padding: 10px 12px;
+    }
+
+    .duty-list li strong {
+      color: var(--primary-dark);
+    }
+
+    /* 입사 절차 */
+    .step-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .step-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      background: #f8fafc;
+      padding: 12px;
+      border-radius: 12px;
+      border: 1px solid #e2e8f0;
+    }
+
+    .step-badge {
+      background: var(--primary);
+      color: #fff;
+      font-size: 12px;
+      font-weight: 800;
+      padding: 4px 10px;
+      border-radius: 999px;
+      white-space: nowrap;
+      margin-top: 2px;
+    }
+
+    .step-desc {
+      font-size: 14.5px;
+      font-weight: 600;
+    }
+
+    /* 근무시간 및 급여 */
+    .pay-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-bottom: 10px;
+    }
+
+    .pay-box {
+      background: #f8fafc;
+      border: 1px solid #dbeafe;
+      border-radius: 12px;
+      padding: 14px;
+    }
+
+    .pay-box.night {
+      background: #eef2ff;
+      border-color: #c7d2fe;
+    }
+
+    .pay-tag {
+      display: inline-block;
+      font-size: 12px;
+      font-weight: 800;
+      padding: 3px 10px;
+      border-radius: 999px;
+      background: #dbeafe;
+      color: #1e40af;
+      margin-bottom: 8px;
+    }
+
+    .pay-box.night .pay-tag {
+      background: #1e3a8a;
+      color: #fff;
+    }
+
+    .pay-time {
+      font-size: 13.5px;
+      font-weight: 700;
+      color: #1e293b;
+      margin-bottom: 2px;
+    }
+
+    .pay-break {
+      font-size: 12.5px;
+      color: var(--muted);
+      margin-bottom: 8px;
+    }
+
+    .pay-amount {
+      font-size: 18px;
+      font-weight: 800;
+      color: #dc2626;
+      margin-bottom: 4px;
+    }
+
+    .pay-sub {
+      font-size: 13px;
+      color: #334155;
+      margin-top: 4px;
+    }
+
+    .note {
+      font-size: 12.5px;
+      color: var(--muted);
+      margin-top: 8px;
+    }
+
+    /* 숙소 안내 */
+    .dorm-box {
+      background: #f0fdf4;
+      border: 1px solid #bbf7d0;
+      border-radius: 12px;
+      padding: 14px;
+      font-size: 14.5px;
+    }
+
+    /* 문자 지원 템플릿 */
+    .sms-template {
+      background: #f8fafc;
+      border: 1.5px dashed #94a3b8;
+      border-radius: 12px;
+      padding: 14px;
+      font-size: 14px;
+      white-space: pre-line;
+      margin-bottom: 12px;
+      color: #1e293b;
+    }
+
+    .btn-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+    }
+
+    .btn {
+      height: 46px;
+      border-radius: 11px;
+      font-size: 14.5px;
+      font-weight: 700;
+      border: none;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-decoration: none;
+    }
+
+    .btn-copy {
+      background: #e2e8f0;
+      color: #0f172a;
+    }
+
+    .btn-sms {
+      background: var(--primary);
+      color: #fff;
+    }
+
+    .closing-box {
+      text-align: center;
+      font-size: 14px;
+      color: #334155;
+      padding: 10px 8px 4px;
+      font-weight: 600;
+    }
+
+    /* 푸터 */
+    .site-footer {
+      background: #ffffff;
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 16px 18px;
+      margin-top: 14px;
+      font-size: 12.5px;
+      color: var(--muted);
+      line-height: 1.65;
+    }
+
+    .site-footer p + p {
+      margin-top: 4px;
+    }
+
+    /* 하단 고정 바 */
+    .sticky-bar {
+      position: fixed;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background: rgba(255, 255, 255, 0.96);
+      backdrop-filter: blur(8px);
+      border-top: 1px solid var(--border);
+      padding: 10px 16px;
+      z-index: 50;
+    }
+
+    .sticky-inner {
+      max-width: 680px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .contact-info {
+      font-size: 12.5px;
+      color: var(--muted);
+    }
+
+    .contact-info strong {
+      display: block;
+      font-size: 16px;
+      color: var(--primary-dark);
+    }
+
+    .sticky-sms-btn {
+      background: #16a34a;
+      color: #fff;
+      padding: 12px 18px;
+      border-radius: 12px;
+      font-size: 14.5px;
+      font-weight: 800;
+      text-decoration: none;
+      white-space: nowrap;
+    }
+
+    @media (max-width: 540px) {
+      .pay-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <!-- 상단 타이틀 -->
+    <div class="top-banner">
+      <span class="badge">삼성전자 평택 고덕 P5 현장</span>
+      <h1>📢 평택 고덕 삼성 P5 현장 화재감시자 모집</h1>
+      <p>삼성전자 평택 고덕 P5 현장에서 함께 근무하실 화재감시자를 모집합니다.</p>
+    </div>
+
+    <!-- 포스터 이미지 (같은 폴더에 파일 위치 시 자동 표시) -->
+    <div class="poster-wrap" id="posterContainer">
+      <img
+        src="KakaoTalk_20261015_100245546.png"
+        alt="평택 고덕 삼성 P5 현장 화재감시자 모집 안내"
+        onerror="document.getElementById('posterContainer').style.display='none';"
+      />
+    </div>
+
+    <!-- 1. 모집 분야 -->
+    <div class="card">
+      <div class="card-title">✅ 1. 모집 분야</div>
+      <ul class="check-list">
+        <li><strong>화재감시자</strong></li>
+        <li>초보자 지원 가능</li>
+        <li>장기근무 가능자 우대</li>
+        <li>동반입사 희망자 환영</li>
+        <li><span class="highlight">만 58세 까지만 가능</span></li>
+        <li>건설기초안전보건교육 이수증</li>
+        <li><strong>4대보험 필수</strong></li>
+        <li><span class="highlight">절대 무겁거나 어려운 일은 시키지 않습니다.<br />
+        단순하게 화재가 발생할 것 같은 상황만 감시하는 업무입니다!</span></li>
+      </ul>
+    </div>
+
+    <!-- 2. 구체적 업무 내용 -->
+    <div class="card">
+      <div class="card-title">🛠️ 2. 구체적 업무 내용</div>
+      <p style="font-size:13.5px; color:#475569; margin-bottom:8px;">
+        용접·절단·그라인딩 등 화기작업 구역 주변에서 불티나 화재 위험 요소를 상시 살피고 초기 대응하는 안전 감시 업무입니다.
+      </p>
+      <ul class="duty-list">
+        <li><strong>① 화기작업 구역 상시 감시:</strong> 용접·절단 등 불티 발생 작업 인근에 상주하며 불티 비산 여부 및 가연물(인화성·가연성 자재, 보온재, 쓰레기 등) 주변 위험 여부 확인</li>
+        <li><strong>② 소화기·방화포 비치 및 초기 대응:</strong> 작업 구역 내 소화기·물양동이·방화포 등 소방장구 위치와 상태 점검, 이상 징후 발견 시 즉시 초기 진화 및 현장 안전관리자·상황실 전파</li>
+        <li><strong>③ 작업 전·중·후 잔불 및 이상 확인:</strong> 작업 시작 전 주변 정리정돈 확인, 작업 중 지속 감시, 작업 종료 후 일정 시간 잔불·연기·열기 남아 있는지 최종 확인</li>
+        <li><strong>④ 안전수칙 안내 및 구역 관리:</strong> 지정 구역 외 화기 취급이나 안전장구 미착용 등 위험 상황 시 작업자 안내 및 관리자 보고(무거운 자재 운반·장비 조작 업무 없음)</li>
+      </ul>
+    </div>
+
+    <!-- 3. 입사 절차 -->
+    <div class="card">
+      <div class="card-title">📅 3. 입사 절차</div>
+      <div class="step-list">
+        <div class="step-item">
+          <span class="step-badge">1일차</span>
+          <div class="step-desc">사전교육 6시간 (09:00~17:00)</div>
+        </div>
+        <div class="step-item">
+          <span class="step-badge">2일차</span>
+          <div class="step-desc">삼성물산 교육 3시간 및 홍채 인식 등 현장 출입 등록</div>
+        </div>
+        <div class="step-item">
+          <span class="step-badge">3일차</span>
+          <div class="step-desc">현장 투입 예정</div>
+        </div>
+      </div>
+      <p class="note">※ 교육 일정 및 현장 투입일은 현장 사정에 따라 변경될 수 있습니다.</p>
+    </div>
+
+    <!-- 4. 근무시간 및 급여 -->
+    <div class="card">
+      <div class="card-title">💰 4. 근무시간 및 급여</div>
+      <div class="pay-grid">
+        <div class="pay-box">
+          <span class="pay-tag">[주간 근무]</span>
+          <div class="pay-time">근무시간: 05:00~15:00</div>
+          <div class="pay-break">식사 1시간 + 휴게 1시간</div>
+          <div class="pay-amount">기본 일급 130,000원</div>
+          <div class="pay-sub">• 05:00~06:00 야간근로수당 반영 시 <strong>총 140,000원</strong></div>
+          <div class="pay-sub">• 연장근무 2시간 시 <strong>약 175,000원</strong></div>
+        </div>
+
+        <div class="pay-box night">
+          <span class="pay-tag">[야간 근무]</span>
+          <div class="pay-time">근무시간: 20:00~익일 06:00</div>
+          <div class="pay-break">식사 1시간 + 휴게 1시간</div>
+          <div class="pay-amount">일급 약 215,000원</div>
+        </div>
+      </div>
+      <p class="note">※ 위 금액은 식대 포함 안내 금액이며, 실제 지급액은 근로계약 및 적용되는 수당 기준에 따라 확정됩니다. 연장근무는 현장 상황에 따라 달라질 수 있습니다. (현재 연장 근무는 월~금요일 까지 항상 있습니다.)</p>
+    </div>
+
+    <!-- 5. 숙소 제공 -->
+    <div class="card">
+      <div class="card-title">🏠 5. 숙소 제공</div>
+      <div class="dorm-box">
+        • <strong>2인 1실</strong><br />
+        • <strong>숙소 사용료:</strong> 월 250,000원/인<br />
+        • <strong>관리비:</strong> 실제 발생액을 기준으로 1/N 분담<br />
+        • 숙소 희망자는 사전 신청
+      </div>
+    </div>
+
+    <!-- 6. 지원 방법 -->
+    <div class="card">
+      <div class="card-title">📌 6. 지원 방법</div>
+      <p style="font-size:14px; color:#334155; margin-bottom:10px;">
+        아래 내용을 <strong>010-2673-0320</strong>으로 문자로 보내주시면 교육 일정 및 현장 투입 절차를 안내해 드리겠습니다.
+      </p>
+      <div class="sms-template" id="fireSmsText">[평택 고덕 삼성 P5 화재감시자 지원]
+1. 성함 : 
+2. 나이 : 
+3. 거주지역 : 
+4. 숙소 이용 여부 : 
+5. 건설기초안전보건교육 이수 여부 : 
+6. 현장 근무 경험 유무 : </div>
+      <div class="btn-row">
+        <button class="btn btn-copy" onclick="copySms()">지원 양식 복사</button>
+        <a class="btn btn-sms" id="smsDirectLink" href="#">문자 바로 보내기</a>
+      </div>
+    </div>
+
+    <div class="closing-box">
+      <span class="highlight">평택 고덕 삼성 P5 현장 및 삼성전자 반도체 현장에서<br />
+      성실하게 함께 근무하실 분들의 많은 지원 바랍니다!</span>
+    </div>
+
+    <!-- 푸터: 사업자 정보 -->
+    <footer class="site-footer">
+      <p><strong>상호(사업자명):</strong> 주식회사 비원 &nbsp;|&nbsp; <strong>사업자등록번호:</strong> 671-06-03780</p>
+      <p><strong>소재지:</strong> 경기도 평택시 고덕여염로118 SBC비지니스 센터 A동 543호</p>
+      <p><strong>채용 문의 및 문자 지원:</strong> 010-2673-0320</p>
+    </footer>
+  </div>
+
+  <!-- 하단 고정 지원 바 -->
+  <div class="sticky-bar">
+    <div class="sticky-inner">
+      <div class="contact-info">
+        <span>문자 지원 및 채용 문의</span>
+        <strong>010-2673-0320</strong>
+      </div>
+      <a class="sticky-sms-btn" id="stickySmsLink" href="#">💬 문자로 바로 지원하기</a>
+    </div>
+  </div>
+
+  <script>
+    const phone = "01026730320";
+    const smsBody = encodeURIComponent(document.getElementById("fireSmsText").textContent);
+    const smsHref = `sms:${phone}?body=${smsBody}`;
+
+    document.getElementById("smsDirectLink").href = smsHref;
+    document.getElementById("stickySmsLink").href = smsHref;
+
+    function copySms() {
+      const text = document.getElementById("fireSmsText").textContent;
+      navigator.clipboard.writeText(text).then(() => {
+        alert("지원 양식이 복사되었습니다. 010-2673-0320으로 붙여넣어 문자 발송해 주세요.");
+      });
+    }
+  </script>
+</body>
+</html>
